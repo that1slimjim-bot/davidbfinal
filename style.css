@@ -1,0 +1,545 @@
+
+/* =================================
+   BONJOUR LA PIZZA
+   Main Website Stylesheet
+================================= */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;600;700&family=Rye&display=swap');
+
+/* Color Palette */
+:root {
+    --burgundy: #310400;
+    --burgundy-dark: #240000;
+    --cream: #f5eeea;
+    --peach: #f2a071;
+    --green: #a4c879;
+    --white: #ffffff;
+    --text: #241310;
+}
+
+/* =================================
+   GENERAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--burgundy);
+    color: var(--text);
+    font-family: 'Roboto Slab', Georgia, serif;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+}
+
+h1, h2, h3 {
+    font-family: 'Rye', Georgia, serif;
+    font-weight: 400;
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
+.navbar {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto 0;
+    padding: 15px 25px;
+    background-color: var(--cream);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--peach);
+    font-family: 'Rye', Georgia, serif;
+    font-size: clamp(1.3rem, 3vw, 2.3rem);
+    white-space: nowrap;
+}
+
+.bread-icon {
+    font-size: 2rem;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navbar nav a {
+    color: var(--text);
+    font-family: 'Rye', Georgia, serif;
+    font-size: 1rem;
+    padding: 8px 4px;
+    border-bottom: 3px solid transparent;
+    transition: color .25s, border-color .25s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    border-bottom-color: var(--peach);
+    color: var(--burgundy);
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.button {
+    display: inline-block;
+    background-color: #b84829;
+    color: var(--white);
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-family: 'Rye', Georgia, serif;
+    font-size: .85rem;
+    text-align: center;
+    transition: background-color .25s, transform .25s;
+}
+
+.button:hover {
+    background-color: #92351d;
+    transform: translateY(-2px);
+}
+
+/* =================================
+   HERO SECTION - HOME
+================================= */
+
+.hero {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto 40px;
+    min-height: 380px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: stretch;
+    background-color: var(--cream);
+    overflow: hidden;
+}
+
+.home-hero {
+    margin-top: 0;
+}
+
+.hero-content {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.eyebrow {
+    color: #a34c2c;
+    font-size: .85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.hero-content h1 {
+    color: var(--burgundy);
+    font-size: clamp(1.8rem, 3vw, 2.7rem);
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+
+.hero-content p:not(.eyebrow) {
+    margin-bottom: 22px;
+}
+
+.hero-photo {
+    position: relative;
+    min-height: 380px;
+    overflow: hidden;
+}
+
+.hero-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* =================================
+   GENERAL SECTIONS
+================================= */
+
+.section {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto 40px;
+    padding: 40px 25px;
+    text-align: center;
+    background-color: var(--cream);
+}
+
+.section h2 {
+    color: var(--burgundy);
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 10px;
+}
+
+.section-intro {
+    margin-bottom: 28px;
+    color: #59453f;
+}
+
+/* =================================
+   PIZZA CARDS
+================================= */
+
+.pizza-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin: 25px auto 35px;
+    max-width: 900px;
+}
+
+.pizza-card {
+    background-color: var(--burgundy);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, .12);
+    transition: transform .25s;
+}
+
+.pizza-card:hover {
+    transform: translateY(-5px);
+}
+
+.pizza-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.pizza-info {
+    padding: 15px 10px;
+    color: var(--cream);
+    text-align: center;
+}
+
+.pizza-info h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.pizza-info p {
+    color: var(--peach);
+    font-weight: 600;
+}
+
+/* =================================
+   MENU PAGE
+================================= */
+
+.menu-page {
+    padding-top: 25px;
+}
+
+.menu-page .section {
+    background-color: transparent;
+    padding-top: 10px;
+}
+
+.menu-page h1,
+.menu-page .section h2 {
+    color: var(--peach);
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.menu-page .section-intro {
+    color: var(--cream);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px 25px;
+    margin: 35px auto;
+    max-width: 900px;
+}
+
+.menu-grid .pizza-card {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+    background-color: var(--burgundy-dark);
+    border: 1px solid var(--peach);
+}
+
+/* =================================
+   CONTACT PAGE
+================================= */
+
+.contact-hero {
+    width: 90%;
+    max-width: 1100px;
+    min-height: 380px;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: center;
+    background-color: var(--peach);
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(242, 160, 113, .97) 0%,
+            rgba(242, 160, 113, .90) 40%,
+            rgba(242, 160, 113, .05) 100%
+        ),
+        url("assets/contact-hero.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.contact-content {
+    width: 55%;
+    padding: 40px;
+}
+
+.contact-content h1 {
+    color: var(--burgundy);
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 18px;
+    line-height: 1.3;
+}
+
+.contact-content p:not(.eyebrow) {
+    margin-bottom: 22px;
+}
+
+.contact-details {
+    padding: 30px 20px;
+}
+
+.contact-hours {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #f0e2d8;
+    color: var(--burgundy);
+    border-radius: 10px;
+}
+
+.contact-hours h3 {
+    margin-bottom: 10px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto 35px;
+    padding: 25px 20px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    align-items: center;
+    background-color: var(--green);
+    color: var(--burgundy);
+    border-radius: 6px;
+    text-align: center;
+}
+
+.footer-brand {
+    font-family: 'Rye', Georgia, serif;
+    font-size: 1.15rem;
+}
+
+.footer-column {
+    padding: 10px;
+    border-left: 1px solid rgba(49, 4, 0, .4);
+}
+
+.footer-column h3 {
+    margin-bottom: 8px;
+}
+
+.footer-column p {
+    font-size: .9rem;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.social-links a {
+    color: var(--burgundy);
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.social-links a:hover {
+    text-decoration: underline;
+}
+
+/* =================================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        width: 94%;
+        flex-direction: column;
+    }
+
+    .hero,
+    .contact-hero,
+    .section,
+    .footer {
+        width: 94%;
+    }
+
+    .hero-content {
+        padding: 25px;
+    }
+
+    .pizza-grid,
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .pizza-card img {
+        height: 175px;
+    }
+
+    .contact-content {
+        width: 70%;
+    }
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 550px) {
+
+    .navbar {
+        margin-top: 15px;
+        padding: 15px 10px;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+        white-space: normal;
+    }
+
+    .navbar nav {
+        gap: 20px;
+    }
+
+    .navbar nav a {
+        font-size: .9rem;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        padding: 25px 20px;
+    }
+
+    .hero-photo {
+        min-height: 250px;
+    }
+
+    .section {
+        padding: 25px 15px;
+    }
+
+    .pizza-grid,
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        max-width: 320px;
+    }
+
+    .pizza-card img {
+        height: 200px;
+    }
+
+    .pizza-info {
+        padding: 15px 10px;
+    }
+
+    .pizza-info h3 {
+        font-size: 1rem;
+    }
+
+    .pizza-info p {
+        font-size: .9rem;
+    }
+
+    .menu-grid .pizza-card {
+        max-width: 320px;
+    }
+
+    .contact-hero {
+        min-height: 340px;
+        background-position: center;
+        background-image:
+            linear-gradient(
+                rgba(242, 160, 113, .90),
+                rgba(242, 160, 113, .75)
+            ),
+            url("assets/contact-hero.jpg");
+    }
+
+    .contact-content {
+        width: 100%;
+        padding: 25px 20px;
+    }
+
+    .footer {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .footer-column {
+        border-left: none;
+        border-top: 1px solid rgba(49, 4, 0, .4);
+        padding-top: 15px;
+    }
+}
+
